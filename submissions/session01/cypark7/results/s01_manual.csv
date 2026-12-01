@@ -1,0 +1,8 @@
+experiment,kv_cache,batch,in_len,out_len,prefill_ms,decode_step_ms_p50,decode_step_ms_p90,total_s,decode_tok_per_s,peak_mem_gib,theory_lower_ms
+batch,True,1,512,64,34.57,31.928,32.46,2.049,31.3,3.3,3.41
+batch,True,8,512,64,99.24,33.157,33.328,2.179,242.3,3.85,3.41
+batch,True,32,512,64,479.01,33.429,33.876,2.589,955.6,5.78,3.41
+inlen,True,1,128,64,35.28,32.158,32.566,2.063,31.1,3.23,3.41
+inlen,True,1,512,64,33.8,31.819,32.288,2.041,31.4,3.3,3.41
+inlen,True,1,2048,64,51.98,32.19,32.565,2.08,31.1,3.53,3.41
+nocache,False,1,512,64,31.83,34.43,34.751,2.217,28.8,3.24,3.41

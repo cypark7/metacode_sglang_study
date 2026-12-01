@@ -1,0 +1,7 @@
+batch,tokens_per_s,batch_makespan_s,scope
+1,44.9,1.425,HF generate() batch makespan
+8,328.3,1.559,HF generate() batch makespan
+32,1029.7,1.989,HF generate() batch makespan
+1,218.7,0.293,SGLang HTTP batch makespan
+8,1177.8,0.435,SGLang HTTP batch makespan
+32,2527.6,0.81,SGLang HTTP batch makespan
