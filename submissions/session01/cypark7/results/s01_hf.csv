@@ -1,0 +1,4 @@
+engine,batch,in_len,out_len,batch_makespan_s,output_tok_per_s,peak_mem_gib
+hf_generate,1,512,64,1.425,44.9,3.3
+hf_generate,8,512,64,1.559,328.3,3.86
+hf_generate,32,512,64,1.989,1029.7,5.78
