@@ -9,8 +9,8 @@
 ## 과제 수행 내용
 
 - [x] Part A. Closed-loop 측정, 반복 측정, Open-loop 교차 확인
-- [ ] Part B. 그래프 작성 및 결과·로그 분석
-- [ ] Part C. 소스 코드 추적 및 아키텍처 다이어그램
+- [x] Part B. 그래프 작성 및 결과·로그 분석
+- [x] Part C. 소스 코드 추적 및 아키텍처 다이어그램
 - [ ] GPU 사용 기록 작성
 
 ## Part B. 결과 분석
@@ -56,3 +56,33 @@ A1에서 동시성 64의 출력 처리량은 세 번 모두 32보다 낮았음.
 캐시를 비운 뒤 대기 요청도 9개에서 23개로 늘었음. 그때 token usage는 0.11과 0.17이어서 그 시점에 KV 캐시가 꽉 찼다고 보기는 어려웠음.
 
 비교한 로그: server_s02_base.log 07:39:05 / server_in2k.log 08:03:31
+
+## Part C. 아키텍처 다이어그램
+
+수업 코드 지도 기준인 SGLang v0.5.23에서 `POST /generate` 스트리밍 요청의 흐름을 정리했다.
+
+```mermaid
+sequenceDiagram
+    participant C as 클라이언트
+    participant T as HTTP 서버와 TokenizerManager
+    participant S as Scheduler
+    participant D as DetokenizerManager
+
+    C->>T: POST /generate
+    T->>T: generate_request에서 입력을 토큰 ID로 변환
+    T->>S: ZMQ로 토큰화한 요청 전송
+    S->>S: get_next_batch_to_run으로 배치 선택
+    S->>S: GPU에서 prefill 실행 후 첫 토큰 ID 생성
+    S->>D: ZMQ로 생성된 토큰 ID 전송
+    D->>D: handle_batch_token_id_out에서 텍스트 복원
+    D->>T: ZMQ로 텍스트 조각 반환
+    T-->>C: SSE로 첫 토큰에 해당하는 텍스트 전달
+    Note over C,T: TTFT는 요청 전송부터 첫 토큰 수신까지
+    loop 후속 토큰
+        S->>S: GPU에서 decode 진행
+        S->>D: ZMQ로 새 토큰 ID 전송
+        D->>T: ZMQ로 새 텍스트 조각 반환
+        T-->>C: SSE로 다음 텍스트 전달
+    end
+    Note over C,T: ITL은 연속한 두 토큰 수신 사이의 시간
+```
