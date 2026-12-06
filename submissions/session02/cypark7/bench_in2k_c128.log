@@ -1,0 +1,54 @@
+benchmark_args=Namespace(backend='sglang', base_url=None, host='127.0.0.1', port=30000, ready_check_timeout_sec=60, dataset_name='random-ids', dataset_path='', dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='Qwen/Qwen3-1.7B', served_model_name=None, tokenizer=None, num_prompts=512, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=2048, random_output_len=256, random_range_ratio=1.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=128, output_file='/workspace/metacode_sglang_study/results/s02_in2k.jsonl', output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, return_logprob=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=False, seed=7, disable_ignore_eos=False, temperature=0.0, top_p=1.0, extra_request_body=None, apply_chat_template=False, profile=False, admin_api_key=None, plot_throughput=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_num_steps=None, profile_by_stage=False, profile_stages=None, profile_output_dir=None, profile_prefix=None, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=True, flush_cache_timeout=60.0, warmup_requests=2, tokenize_prompt=False, gsp_num_groups=64, gsp_prompts_per_group=16, gsp_system_prompt_len=2048, gsp_question_len=128, gsp_output_len=256, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', fake_prefill=False, tag=None, header=None, rust_client=False, rust_worker_threads=None)
+Waiting up to 60s for http://127.0.0.1:30000/v1/models to become ready...
+Server ready in 0.0s.
+Namespace(backend='sglang', base_url=None, host='127.0.0.1', port=30000, ready_check_timeout_sec=60, dataset_name='random-ids', dataset_path='', dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='Qwen/Qwen3-1.7B', served_model_name=None, tokenizer=None, num_prompts=512, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=2048, random_output_len=256, random_range_ratio=1.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=128, output_file='/workspace/metacode_sglang_study/results/s02_in2k.jsonl', output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, return_logprob=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=False, seed=7, disable_ignore_eos=False, temperature=0.0, top_p=1.0, extra_request_body=None, apply_chat_template=False, profile=False, admin_api_key=None, plot_throughput=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_num_steps=None, profile_by_stage=False, profile_stages=None, profile_output_dir=None, profile_prefix=None, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=True, flush_cache_timeout=60.0, warmup_requests=2, tokenize_prompt=False, gsp_num_groups=64, gsp_prompts_per_group=16, gsp_system_prompt_len=2048, gsp_question_len=128, gsp_output_len=256, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', fake_prefill=False, tag=None, header=None, rust_client=False, rust_worker_threads=None)
+
+#Input tokens: 1048576
+#Output tokens: 131072
+Starting warmup with 2 sequences...
+Warmup completed with 2 sequences. Starting main benchmark run...
+  0%|          | 0/512 [00:00<?, ?it/s]  0%|          | 1/512 [00:07<1:02:50,  7.38s/it]  9%|▉         | 45/512 [00:14<02:10,  3.59it/s]  17%|█▋        | 89/512 [00:22<01:30,  4.68it/s] 26%|██▌       | 133/512 [00:29<01:12,  5.21it/s] 35%|███▍      | 177/512 [00:36<01:00,  5.51it/s] 43%|████▎     | 221/512 [00:44<00:51,  5.65it/s] 52%|█████▏    | 265/512 [00:51<00:42,  5.75it/s] 60%|██████    | 309/512 [00:58<00:34,  5.84it/s] 69%|██████▉   | 353/512 [01:06<00:27,  5.88it/s] 78%|███████▊  | 397/512 [01:13<00:19,  5.89it/s] 86%|████████▌ | 441/512 [01:20<00:12,  5.91it/s] 95%|█████████▍| 485/512 [01:26<00:04,  6.51it/s]100%|██████████| 512/512 [01:26<00:00,  5.94it/s]
+
+============ Serving Benchmark Result ============
+Backend:                                 sglang    
+Traffic request rate:                    inf       
+Max request concurrency:                 128       
+Successful requests:                     512       
+Benchmark duration (s):                  86.19     
+Total input tokens:                      1048576   
+Total input text tokens:                 1048576   
+Total generated tokens:                  131072    
+Total generated tokens (retokenized):    119915    
+Request throughput (req/s):              5.94      
+Input token throughput (tok/s):          12166.21  
+Output token throughput (tok/s):         1520.78   
+Peak output token throughput (tok/s):    2288.00   
+Peak concurrent requests:                172       
+Total token throughput (tok/s):          13686.99  
+Concurrency:                             115.97    
+----------------End-to-End Latency----------------
+Mean E2E Latency (ms):                   19521.89  
+Median E2E Latency (ms):                 21988.92  
+P90 E2E Latency (ms):                    22078.72  
+P95 E2E Latency (ms):                    22181.66  
+P99 E2E Latency (ms):                    22188.94  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          12639.97  
+Median TTFT (ms):                        15370.80  
+P90 TTFT (ms):                           16516.30  
+P95 TTFT (ms):                           16693.35  
+P99 TTFT (ms):                           16938.61  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          26.99     
+Median TPOT (ms):                        24.10     
+P90 TPOT (ms):                           28.04     
+P95 TPOT (ms):                           57.54     
+P99 TPOT (ms):                           86.56     
+---------------Inter-Token Latency----------------
+Mean ITL (ms):                           23.64     
+Median ITL (ms):                         19.91     
+P90 ITL (ms):                            21.00     
+P95 ITL (ms):                            21.98     
+P99 ITL (ms):                            27.26     
+Max ITL (ms):                            2189.08   
+==================================================
