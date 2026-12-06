@@ -13,7 +13,6 @@
 - [x] Part C. 소스 코드 추적 및 아키텍처 다이어그램
 - [x] GPU 사용 기록 작성
 
-## Part B. 결과 분석
 ## Part A. 측정에 사용한 명령
 
 Runpod의 RTX 4090에서 Qwen3-1.7B를 SGLang 1.0.0으로 실행했다. 환경 정보는 [env.txt](env.txt)에 기록했다.
