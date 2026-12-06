@@ -53,6 +53,11 @@ bash common/stop.sh
 python3 session02_architecture_batching/code/bench_to_csv.py results/s02_base.jsonl --tag base
 python3 session02_architecture_batching/code/find_capacity.py results/s02_base.csv --slo p95_ttft_ms=500 --slo p95_itl_ms=50
 
+python3 session02_architecture_batching/code/find_capacity.py results/s02_base.csv --slo p95_ttft_ms=500 --slo p95_itl_ms=50
+```
+
+## Part B. 결과 분석
+
 ### A1·A2 판정과 반복 측정
 
 판정 기준은 p95 TTFT 500 ms 이하, p95 ITL 50 ms 이하다.
