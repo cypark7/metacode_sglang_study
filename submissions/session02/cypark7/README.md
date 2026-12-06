@@ -50,7 +50,6 @@ bash common/stop.sh
 
 ```bash
 python3 session02_architecture_batching/code/bench_to_csv.py results/s02_base.jsonl --tag base
-python3 session02_architecture_batching/code/find_capacity.py results/s02_base.csv --slo p95_ttft_ms=500 --slo p95_itl_ms=50
 
 python3 session02_architecture_batching/code/find_capacity.py results/s02_base.csv --slo p95_ttft_ms=500 --slo p95_itl_ms=50
 ```
@@ -129,4 +128,4 @@ sequenceDiagram
     Note over C,T: ITL은 연속한 두 토큰 수신 사이의 시간
 ```
 
-`get_next_batch_to_run은 실행할 prefill 배치가 있으면 그 배치를 먼저 고르고 없으면 진행 중인 요청의 decode 배치를 갱신해서 실행
+get_next_batch_to_run은 실행할 prefill 배치가 있으면 그 배치를 먼저 고르고 없으면 진행 중인 요청의 decode 배치를 갱신해서 실행
