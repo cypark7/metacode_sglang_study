@@ -3,15 +3,15 @@
 - GitHub ID: cypark7
 - GPU: RTX 4090 ×1
 - 모델: Qwen3-1.7B
-- GPU 사용 시간: [확인 후 입력]
-- GPU 사용 비용: [확인 후 입력]
+- GPU 사용 시간: 1시간 12분 30초
+- GPU 사용 비용: $1.075
 
 ## 과제 수행 내용
 
 - [x] Part A. Closed-loop 측정, 반복 측정, Open-loop 교차 확인
 - [x] Part B. 그래프 작성 및 결과·로그 분석
 - [x] Part C. 소스 코드 추적 및 아키텍처 다이어그램
-- [ ] GPU 사용 기록 작성
+- [x] GPU 사용 기록 작성
 
 ## Part B. 결과 분석
 
