@@ -86,3 +86,5 @@ sequenceDiagram
     end
     Note over C,T: ITL은 연속한 두 토큰 수신 사이의 시간
 ```
+
+`get_next_batch_to_run은 실행할 prefill 배치가 있으면 그 배치를 먼저 고르고 없으면 진행 중인 요청의 decode 배치를 갱신해서 실행
