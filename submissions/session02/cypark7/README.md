@@ -14,6 +14,44 @@
 - [x] GPU 사용 기록 작성
 
 ## Part B. 결과 분석
+## Part A. 측정에 사용한 명령
+
+Runpod의 RTX 4090에서 Qwen3-1.7B를 SGLang 1.0.0으로 실행했다. 환경 정보는 [env.txt](env.txt)에 기록했다.
+
+### 초기 측정
+
+```bash
+bash common/launch.sh s02_base
+bash session02_architecture_batching/code/sweep_concurrency.sh base "1 8 32 64 128" 512 256
+
+bash common/stop.sh
+bash common/launch.sh in2k
+bash session02_architecture_batching/code/sweep_concurrency.sh in2k "1 8 32 64 128" 2048 256
+```
+
+### 반복 측정
+
+매 회차마다 `bash common/stop.sh`로 기존 서버를 종료한 뒤, 아래 태그로 `common/launch.sh`를 실행하고 같은 `sweep_concurrency.sh`로 측정했다.
+
+| 서버 및 측정 태그 | 동시성 | 입력 / 출력 토큰 |
+|---|---|---|
+| `base_r2`, `base_r3` | `32 64` | 512 / 256 |
+| `in2k_r2`, `in2k_r3` | `8 32` | 2048 / 256 |
+
+### Open-loop 교차 확인
+
+```bash
+bash common/stop.sh
+bash common/launch.sh s02_open
+bash session02_architecture_batching/code/sweep_rate.sh open "6.00682 12.0136" 512 256 64
+bash common/stop.sh
+```
+
+각 실행의 원시 JSONL은 `bench_to_csv.py`로 변환했다. 아래는 A1 변환과 판정에 사용한 명령이다.
+
+```bash
+python3 session02_architecture_batching/code/bench_to_csv.py results/s02_base.jsonl --tag base
+python3 session02_architecture_batching/code/find_capacity.py results/s02_base.csv --slo p95_ttft_ms=500 --slo p95_itl_ms=50
 
 ### A1·A2 판정과 반복 측정
 
