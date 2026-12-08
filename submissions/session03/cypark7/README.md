@@ -77,7 +77,7 @@ registry.py에서 기본 분기부터 따라가봤더니 실험에 쓴 SGLang 0.
 
 3. split할 때 `lock_ref`를 복사하는 이유
 
-split 직전에 child 쓰고 있던 요청을 생각해 보니까 노드를 쪼개면 child 앞부분이 새 부모로 옮겨가는데 그 요청은 앞부분 KV도 여전히 쓰고 있음. 새 부모의 lock_ref`가 0이면 아직 쓰는 KV가 eviction 대상이 될 수 있어서 new_node.lock_ref = child.lock_ref`로 기존 참조 수를 넘겨준다
+split 직전에 child 쓰고 있던 요청을 생각해 보니까 노드를 쪼개면 child 앞부분이 새 부모로 옮겨가는데 그 요청은 앞부분 KV도 여전히 쓰고 있음. 새 부모의 `lock_ref`가 0이면 아직 쓰는 KV가 eviction 대상이 될 수 있어서 `new_node.lock_ref = child.lock_ref`로 기존 참조 수를 넘겨준다.
 
 
 
