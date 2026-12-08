@@ -70,7 +70,7 @@ python3 common/plot.py results/s03_share.csv --x sharing_ratio \
 registry.py에서 기본 분기부터 따라가봤더니 실험에 쓴 SGLang 0.5.23 기준으로 Qwen3-1.7B는 146번 줄의 return create_unified_radix_cache(ctx)로 가서 UnifiedRadixCache를 씀
 
 
-2. --disable-radix-cache`를 준 경우
+2. '--disable-radix-cache'를 준 경우
 
 옵션을 주면 91번줄 분기로 들어가는데 99번 줄을 보면 여기서도 create_unified_radix_cache(ctx)를 호출하고 있었음. 그래서 match_prefix()쪽을 따라가 봤더니 트리 조회로 넘어가면 unified_radix_cache.py 620–621번 줄에서 self.disable이 켜져 있을 때 self.tree_core.empty_match_result를 바로 반환함. 이 경로에서는 재사용할 prefix KV가 0개
 
