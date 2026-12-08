@@ -21,7 +21,7 @@ RTX 4090 한 장에서 Qwen3-1.7B를 띄웠다. 입력은 총 2,048토큰으로 
 
 
 
-처리량 그래프에서 먼저 눈에 들어온 건 50% 지점이었음. 첫 토큰 시간은 중앙값 기준으로 424.68ms에서 310.53ms로 줄었는데 처리량은 1,067에서 684 tokens/s 로 떨어졌다. CSV에서 p95를 보면 50% 조건만 7.13초까지 올라갔다. 전체 실행 시간도 0%의 7.68초에서 50%의 11.98초로 늘었음. 대부분의 요청을 볼 때랑 배치 전체가 끝나는 시간을 볼 때 결과가 달라 보인 이유. 50% 조건에서 긴 지연이 왜 생겼는지는 이번 측정만으로 판단하긴 어려움.
+처리량 그래프에서 먼저 눈에 들어온 건 50% 지점이었음. 첫 토큰 시간은 중앙값 기준으로 424.68ms에서 310.53ms로 줄었는데 처리량은 1,067에서 684 tokens/s 로 떨어졌다. CSV에서 p95를 보면 50% 조건만 7.13초까지 올라갔다. 전체 실행 시간도 0%의 7.68초에서 50%의 11.98초로 늘었음. 첫 토큰 시간의 중앙값을 볼 때랑 배치 전체가 끝나는 시간을 볼 때 결과가 달라 보인 이유. 50% 조건에서 긴 지연이 왜 생겼는지는 이번 측정만으로 판단하긴 어려움.
 
 
 
@@ -70,12 +70,12 @@ python3 common/plot.py results/s03_share.csv --x sharing_ratio \
 registry.py에서 기본 분기부터 따라가봤더니 실험에 쓴 SGLang 0.5.23 기준으로 Qwen3-1.7B는 146번 줄의 return create_unified_radix_cache(ctx)로 가서 UnifiedRadixCache를 씀
 
 
-2. '--disable-radix-cache'를 준 경우
+2. `--disable-radix-cache`를 준 경우
 
 옵션을 주면 91번줄 분기로 들어가는데 99번 줄을 보면 여기서도 create_unified_radix_cache(ctx)를 호출하고 있었음. 그래서 match_prefix()쪽을 따라가 봤더니 트리 조회로 넘어가면 unified_radix_cache.py 620–621번 줄에서 self.disable이 켜져 있을 때 self.tree_core.empty_match_result를 바로 반환함. 이 경로에서는 재사용할 prefix KV가 0개
 
 
-3. split할 때 `lock\_ref`를 복사하는 이유
+3. split할 때 `lock_ref`를 복사하는 이유
 
 split 직전에 child 쓰고 있던 요청을 생각해 보니까 노드를 쪼개면 child 앞부분이 새 부모로 옮겨가는데 그 요청은 앞부분 KV도 여전히 쓰고 있음. 새 부모의 lock_ref`가 0이면 아직 쓰는 KV가 eviction 대상이 될 수 있어서 new_node.lock_ref = child.lock_ref`로 기존 참조 수를 넘겨준다
 
