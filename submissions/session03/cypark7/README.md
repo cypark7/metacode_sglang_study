@@ -37,27 +37,19 @@ RTX 4090 한 장에서 Qwen3-1.7B를 띄웠다. 입력은 총 2,048토큰으로 
 
 
 
-&#x20;   bash common/launch.sh baseline
+```bash
+bash common/launch.sh baseline
+for SHARE in 0 1024 1536; do
+  SUFFIX=$((2048 - SHARE))
+  python3 common/loadgen.py --num 64 --concurrency 16 \
+    --shared-prefix-len "$SHARE" --input-len "$SUFFIX" \
+    --output-len 128 --flush --tag "share$SHARE" --out results/s03_share.csv
+done
+bash common/stop.sh
 
-&#x20;   for SHARE in 0 1024 1536; do
-
-&#x20;     SUFFIX=$((2048 - SHARE))
-
-&#x20;     python3 common/loadgen.py --num 64 --concurrency 16 \\
-
-&#x20;       --shared-prefix-len "$SHARE" --input-len "$SUFFIX" \\
-
-&#x20;       --output-len 128 --flush --tag "share$SHARE" --out results/s03\_share.csv
-
-&#x20;   done
-
-&#x20;   bash common/stop.sh
-
-
-
-&#x20;   python3 common/plot.py results/s03\_share.csv --x sharing\_ratio \\
-
-&#x20;     --y output\_tok\_per\_s,ttft\_ms\_p50 --out figures/s03\_share.png
+python3 common/plot.py results/s03_share.csv --x sharing_ratio \
+  --y output_tok_per_s,ttft_ms_p50 --out figures/s03_share.png
+```
 
 
 
