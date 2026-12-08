@@ -84,19 +84,17 @@ RTX 4090 한 장에서 Qwen3-1.7B를 띄웠다. 입력은 총 2,048토큰으로 
 
 1\. \*\*기본 설정\*\*  
 
-&#x20;  설치된 SGLang 0.5.23의 `registry.py`를 열어 기본 분기를 따라갔다. Qwen3-1.7B에서는 146번 줄의 `return create\_unified\_radix\_cache(ctx)`로 이어지고, `UnifiedRadixCache`를 사용한다.
-
+registry.py에서 기본 분기부터 따라가봤더니 실험에 쓴 SGLang 0.5.23 기준으로 Qwen3-1.7B는 146번 줄의 return create_unified_radix_cache(ctx)로 가서 UnifiedRadixCache를 씀
 
 
 2\. \*\*`--disable-radix-cache`를 준 경우\*\*  
 
-같은 파일에 91번 줄에서 비활성화 분기로 들어감. Qwen3-1.7B는 99번 줄에서 여전히 `create\_unified\_radix\_cache(ctx)`를 호출함. 실제로 달라지는 부분은 조회할 때 보였다. `match\_prefix()`가 트리 조회로 넘어가면 `unified\_radix\_cache.py` 620–621번 줄에서 `self.disable`을 확인하고 `self.tree\_core.empty\_match\_result`를 반환함. 이 경로에서는 재사용할 prefix KV가 0개다.
-
+옵션을 주면 91번줄 분기로 들어가는데 99번 줄을 보면 여기서도 create_unified_radix_cache(ctx)를 호출하고 있었음. 그래서 match_prefix()쪽을 따라가 봤더니 트리 조회로 넘어가면 unified_radix_cache.py 620–621번 줄에서 self.disable이 켜져 있을 때 self.tree_core.empty_match_result를 바로 반환함. 이 경로에서는 재사용할 prefix KV가 0개
 
 
 3\. \*\*split할 때 `lock\_ref`를 복사하는 이유\*\*  
 
-기존 노드를 쪼개면 그 노드의 앞부분이 새 부모로 옮겨간다. 기존 노드를 사용 중이던 요청은 그 앞부분의 KV도 계속 씀. 새 부모가 `child.lock\_ref`를 이어받아야 사용 중인 prefix가 요청 도중에 eviction되지 않는다.
+split 직전에 child 쓰고 있던 요청을 생각해 보니까 노드를 쪼개면 child 앞부분이 새 부모로 옮겨가는데 그 요청은 앞부분 KV도 여전히 쓰고 있음. 새 부모의 lock_ref`가 0이면 아직 쓰는 KV가 eviction 대상이 될 수 있어서 new_node.lock_ref = child.lock_ref`로 기존 참조 수를 넘겨준다
 
 
 
@@ -106,7 +104,7 @@ RTX 4090 한 장에서 Qwen3-1.7B를 띄웠다. 입력은 총 2,048토큰으로 
 
 \- GPU: RTX 4090 1장
 
-\- 실제 청구 시간: 
+\- 실제 청구 시간: 5분
 
-\- GPU 청구 금액: 
+\- GPU 청구 금액: $0.08
 
