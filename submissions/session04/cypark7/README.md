@@ -11,30 +11,25 @@ RTX 4090에서 Qwen3-1.7B와 SGLang 0.5.23으로 실험했다. 기존 요청 16�
 
 
 | 긴 입력 | 설정 | Worst-gap 평균 (ms) | Worst-gap 최대 (ms) | Pooled p99 (ms) | 긴 요청 TTFT (ms) | 100ms SLO |
-
 |---|---|---:|---:|---:|---:|---|
-
 | 8,000 | chunk1024 · OFF | 242.40 | 243.71 | 37.53 | 276.93 | 탈락 |
-
 | 8,000 | chunk1024mx · ON | 62.50 | 95.02 | 35.62 | 305.74 | 통과 · 선택 |
-
 | 16,000 | chunk1024 · OFF | 10,675.53 | 10,676.39 | 43.64 | 10,548.06 | 탈락 |
-
 | 16,000 | chunk1024mx · ON | 73.93 | 102.48 | 53.02 | 835.94 | 탈락 |
 
 
 
-!\[입력 길이별 worst-gap SLO와 pooled p99](figures/s04\_slo.png)
+![입력 길이별 worst-gap SLO와 pooled p99](figures/s04\_slo.png)
 
 
 
-- \[16K 원본 CSV](results/s04\_interference.csv)
+- [16K 원본 CSV](results/s04\_interference.csv)
 
-- \[8K 원본 CSV](results/s04\_homework/s04\_interference.csv)
+- [8K 원본 CSV](results/s04\_homework/s04\_interference.csv)
 
-- \[SLO 판정 CSV](results/s04\_homework/s04\_slo.csv)
+- [SLO 판정 CSV](results/s04\_homework/s04\_slo.csv)
 
-- \[실행 환경](logs/env.txt)
+- [실행 환경](logs/env.txt)
 
 
 
@@ -62,7 +57,7 @@ RTX 4090에서 Qwen3-1.7B와 SGLang 0.5.23으로 실험했다. 기존 요청 16�
 
 
 
-!\[16K mixed OFF와 ON의 SSE 수신 간격](figures/s04\_itl\_timeline.png)
+![16K mixed OFF와 ON의 SSE 수신 간격](figures/s04\_itl\_timeline.png)
 
 
 
@@ -74,9 +69,9 @@ Mixed ON에서도 긴 요청이 들어왔을 때 16개 모두 스트리밍 중�
 
 
 
-- \[16K mixed OFF 타임라인 JSON](results/s04\_timeline\_chunk1024.json)
+- [16K mixed OFF 타임라인 JSON](results/s04\_timeline\_chunk1024.json)
 
-- \[16K mixed ON 타임라인 JSON](results/s04\_timeline\_chunk1024mx.json)
+- [16K mixed ON 타임라인 JSON](results/s04\_timeline\_chunk1024mx.json)
 
 
 
@@ -92,9 +87,9 @@ Mixed ON에서도 긴 요청이 들어왔을 때 16개 모두 스트리밍 중�
 
 
 
-- \[16K mixed OFF 서버 로그](logs/s04\_16k/server\_chunk1024.log)
+- [16K mixed OFF 서버 로그](logs/s04\_16k/server\_chunk1024.log)
 
-- \[16K mixed ON 서버 로그](logs/s04\_16k/server\_chunk1024mx.log)
+- [16K mixed ON 서버 로그](logs/s04\_16k/server\_chunk1024mx.log)
 
 
 
