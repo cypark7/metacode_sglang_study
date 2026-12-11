@@ -1,0 +1,5 @@
+tag,run_id,aggressor_in,victim_in,victim_out,aggressor_at,victim_itl_ms_p50,victim_itl_ms_p99,victim_itl_ms_max,victim_worst_gap_ms_mean,victim_worst_gap_ms_max,victim_e2e_s_mean,aggressor_ttft_ms_mean,source_csv,slo_worst_gap_ms,slo_pass,selected
+chunk1024,1,8000,256,768,0.5,5.4908,37.5254,243.7067,242.3987,243.7067,5.0232,276.9323,results/s04_homework/s04_interference.csv,100.0,no,
+chunk1024mx,1,8000,256,768,0.5,5.5434,35.6152,95.0226,62.5022,95.0226,5.0268,305.7385,results/s04_homework/s04_interference.csv,100.0,yes,yes
+chunk1024,1,16000,256,768,0.5,5.4737,43.6359,10676.3908,10675.5318,10676.3908,15.8282,10548.0605,results/s04_interference.csv,100.0,no,
+chunk1024mx,1,16000,256,768,0.5,5.5719,53.0247,102.4819,73.9262,102.4819,5.5017,835.9449,results/s04_interference.csv,100.0,no,
