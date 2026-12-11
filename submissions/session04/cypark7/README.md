@@ -1,8 +1,8 @@
-\# Session 04 — Long-Prompt Interference
+# Session 04 — Long-Prompt Interference
 
 
 
-\## Part B. 측정
+## Part B. 측정
 
 
 
@@ -28,21 +28,21 @@ RTX 4090에서 Qwen3-1.7B와 SGLang 0.5.23으로 실험했다. 기존 요청 16�
 
 
 
-\- \[16K 원본 CSV](results/s04\_interference.csv)
+- \[16K 원본 CSV](results/s04\_interference.csv)
 
-\- \[8K 원본 CSV](results/s04\_homework/s04\_interference.csv)
+- \[8K 원본 CSV](results/s04\_homework/s04\_interference.csv)
 
-\- \[SLO 판정 CSV](results/s04\_homework/s04\_slo.csv)
+- \[SLO 판정 CSV](results/s04\_homework/s04\_slo.csv)
 
-\- \[실행 환경](logs/env.txt)
-
-
-
-\## Part C. 분석
+- \[실행 환경](logs/env.txt)
 
 
 
-\### 1. SLO 판정과 mixed ON/OFF 비교
+## Part C. 분석
+
+
+
+### 1. SLO 판정과 mixed ON/OFF 비교
 
 
 
@@ -58,7 +58,7 @@ RTX 4090에서 Qwen3-1.7B와 SGLang 0.5.23으로 실험했다. 기존 요청 16�
 
 
 
-\### 2. 타임라인에서 본 긴 공백
+### 2. 타임라인에서 본 긴 공백
 
 
 
@@ -74,13 +74,13 @@ Mixed ON에서도 긴 요청이 들어왔을 때 16개 모두 스트리밍 중�
 
 
 
-\- \[16K mixed OFF 타임라인 JSON](results/s04\_timeline\_chunk1024.json)
+- \[16K mixed OFF 타임라인 JSON](results/s04\_timeline\_chunk1024.json)
 
-\- \[16K mixed ON 타임라인 JSON](results/s04\_timeline\_chunk1024mx.json)
+- \[16K mixed ON 타임라인 JSON](results/s04\_timeline\_chunk1024mx.json)
 
 
 
-\### 3. 같은 실행의 서버 로그 확인
+### 3. 같은 실행의 서버 로그 확인
 
 
 
@@ -92,13 +92,13 @@ Mixed ON에서도 긴 요청이 들어왔을 때 16개 모두 스트리밍 중�
 
 
 
-\- \[16K mixed OFF 서버 로그](logs/s04\_16k/server\_chunk1024.log)
+- \[16K mixed OFF 서버 로그](logs/s04\_16k/server\_chunk1024.log)
 
-\- \[16K mixed ON 서버 로그](logs/s04\_16k/server\_chunk1024mx.log)
+- \[16K mixed ON 서버 로그](logs/s04\_16k/server\_chunk1024mx.log)
 
 
 
-\### 4. 추천
+### 4. 추천
 
 
 
@@ -106,11 +106,11 @@ Mixed ON에서도 긴 요청이 들어왔을 때 16개 모두 스트리밍 중�
 
 
 
-\## GPU 사용 기록
+## GPU 사용 기록
 
 
 
-\- GPU: RTX 4090
+- GPU: RTX 4090
 
-\- GPU 청구 금액: $0.07
+- GPU 청구 금액: $0.07
 
