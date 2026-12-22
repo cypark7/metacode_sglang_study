@@ -52,3 +52,22 @@ Baseline의 prefill chunk 크기는 1,024토큰. 따라서 16,000토큰짜리 �
 mixed pilot(seed 11)에서 요청 5개를 모두 완료했음. 문서 요청이 들어왔을 때 채팅 4개가 모두 스트리밍 중이었음. `results/final/mock-mixed/`에 `manifest.json`, `runs.csv`, 원본 JSON과 타임라인이 저장된 것을 확인했음.
 
 RTX 4090에서 GPU pilot과 standard·stress baseline을 실측한 뒤 결과를 추가할 예정임.
+
+
+
+### M2 · RTX 4090 baseline 실측 및 한도 확정
+
+GPU pilot에서 요청 5개를 모두 완료. Seed 11의 baseline에서는 standard 17/17개, stress 18/18개 요청을 완료. 두 조건 모두 문서 요청이 시작될 때 채팅 16개가 스트리밍 중이었음.
+
+| Profile | 채팅 p99 ITL | 채팅 최장 공백 | 문서 평균 TTFT |
+|---|---:|---:|---:|
+| standard | 8.91 ms | 534.67 ms | 552.65 ms |
+| stress | 10.02 ms | 1074.40 ms | 841.07 ms |
+
+후보 비교 전에 채팅 p99 ITL 한도를 20 ms, 최장 출력 공백 한도를 200 ms로 정했다. p99 한도는 baseline의 약 9~10 ms에 여유를 둔 값이다. 최장 공백 200 ms는 baseline에서 반 초 이상 이어진 채팅 끊김을 줄이기 위해 정한 실험 목표다. 두 한도를 모두 만족하는 설정끼리 문서 평균 TTFT를 비교한다.
+
+### M3 · 후보 실행 전 예측
+
+자기 후보 `mixed_512`는 제공 설정 `mixed_chunk`의 prefill chunk를 1,024토큰에서 512토큰으로 줄인 설정이다. 한 번에 처리하는 prefill 분량이 줄어들면 채팅 decode가 중간에 실행될 기회가 늘어, 채팅의 최장 공백이 baseline보다 짧아질 것으로 예상한다. 반면 문서 prefill을 더 여러 번 나눠 처리하면서 문서의 첫 토큰이 늦어질 수 있다.
+
+Standard에서 예상하는 범위는 채팅 p99 ITL 10~20 ms, 최장 공백 100~200 ms, 문서 평균 TTFT 550~850 ms다. Stress에서는 문서 두 개가 겹치면서 채팅 지연이 한도를 넘을 수 있다고 본다. 탐색에는 seed 11을 사용하고, 최종 검증에는 seed 22, 33, 44를 사용한다.
