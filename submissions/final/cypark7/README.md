@@ -1,4 +1,4 @@
-\# SGLang 최적화 POC — mixed 트랙
+# SGLang 최적화 POC — mixed 트랙
 
 
 
@@ -6,7 +6,7 @@
 
 
 
-\## 1. 문제와 목표
+## 1. 문제와 목표
 
 
 
@@ -18,7 +18,7 @@
 
 
 
-\## 2. 가설과 근거
+## 2. 가설과 근거
 
 
 
@@ -30,7 +30,7 @@
 
 
 
-\## 3. 환경과 실험 순서
+## 3. 환경과 실험 순서
 
 
 
@@ -42,18 +42,14 @@ seed 11의 standard에서 세 설정을 탐색했다. 최종 실험에서는 bas
 
 
 
-\## 4. 탐색 실험과 후보 선택
+## 4. 탐색 실험과 후보 선택
 
 
 
 | 설정 | 채팅 p99 ITL | 최장 공백 | 문서 평균 TTFT | 판정 |
-
 |---|---:|---:|---:|---|
-
 | baseline | 9.33 ms | 532.58 ms | 557.34 ms | 최장 공백 초과 |
-
 | mixed\_chunk | 51.62 ms | 63.13 ms | 734.22 ms | p99 ITL 초과 |
-
 | mixed\_512 | 31.05 ms | 35.29 ms | 800.02 ms | p99 ITL 초과 |
 
 
@@ -62,7 +58,9 @@ seed 11의 standard에서 세 설정을 탐색했다. 최종 실험에서는 bas
 
 
 
-\## 5. 입력 조건과 출력 일치 여부
+## 5. 입력 조건과 출력 일치 여부
+
+같은 profile·seed의 입력 해시는 6/6쌍이 일치했다. 저장된 출력 텍스트로 해시를 다시 계산한 결과 210/210건이 기록된 출력 해시와 일치했다.
 
 
 
@@ -74,25 +72,24 @@ Standard의 seed 44에서 요청 ID 3의 원본 출력을 비교했다. 두 출�
 
 
 
-\## 6. 최종 반복 실험 결과
+## 6. 최종 반복 실험 결과
+
+Standard·seed 44의 클라이언트 타임라인에서 baseline의 최장 공백은 채팅 ID 6의 0.168~0.701초 구간(532.79 ms)이었다. 문서 도착부터 첫 출력까지의 0.129~0.693초 구간과 대부분 겹쳤다. `mixed_512`의 최장 공백은 채팅 ID 9의 0.931~0.967초 구간(35.69 ms)이었고, 문서 도착부터 첫 출력까지의 0.173~0.973초 구간 안에 있었다.
 
 
 
 | Profile | Baseline 문서 평균 TTFT | mixed\_512 문서 평균 TTFT | 차이 | 차이의 95% 구간 |
-
 |---|---:|---:|---:|---:|
-
 | standard | 560.15 ms | 800.70 ms | +240.56 ms | +231.55\~+249.56 ms |
-
 | stress | 846.96 ms | 1,251.54 ms | +404.58 ms | +370.13\~+439.03 ms |
 
-
+같은 실행의 [baseline 서버 로그 23–39줄](results/mixed-confirm/baseline-standard-s44.log#L23-L39)에는 1,024토큰 단위의 문서 prefill이 이어지고, 마지막 640토큰 prefill 직후 Decode batch가 기록됐다. [mixed_512 로그 27–30줄](results/mixed-confirm/mixed_512-standard-s44.log#L27-L30)에서는 채팅 요청 16개가 실행 중일 때 문서 prefill의 새 입력 토큰 수가 496으로 기록됐다. 클라이언트 타임라인에서 관측한 최장 출력 공백은 baseline 532.79 ms, mixed_512 35.69 ms였다.
 
 Baseline은 두 profile의 모든 seed에서 최장 공백 200ms를 넘었다. `mixed\_512`는 두 profile의 모든 seed에서 채팅 p99 ITL 20ms를 넘었다. 두 한도를 동시에 충족한 설정은 없었다.
 
 
 
-\## 7. 예측과 실측 비교
+## 7. 예측과 실측 비교
 
 
 
@@ -100,7 +97,7 @@ Standard에서 `mixed\_512`의 p99 ITL을 10\~20ms로 예상했지만, 최종 �
 
 
 
-\## 8. 배포 판단과 한계
+## 8. 배포 판단과 한계
 
 
 
@@ -108,7 +105,7 @@ Standard에서 `mixed\_512`의 p99 ITL을 10\~20ms로 예상했지만, 최종 �
 
 
 
-\## 9. 재현 방법과 분석 자료
+## 9. 재현 방법과 분석 자료
 
 
 
@@ -116,9 +113,14 @@ Standard에서 `mixed\_512`의 p99 ITL을 10\~20ms로 예상했지만, 최종 �
 
 
 
-\## 10. GPU 사용 기록
+## 10. GPU 사용 기록
 
 
 
-RunPod RTX 4090을 사용했다. 환경 설치, 모델 다운로드, 탐색과 최종 실험을 포함한 Pod 가동 시간과 실제 청구액은 종료 후 최종 확인해 기록한다.
+최종 제출 브랜치를 깨끗한 환경에 새로 clone한 뒤 `bash submissions/final/cypark7/run.sh results/final/mixed-repro`를 실행했다. 유효 run 12개와 분석 CSV·그래프를 다시 생성했다. Standard와 stress 모두에서 baseline은 최장 공백 200 ms, `mixed_512`는 p99 ITL 20 ms 한도를 넘겨 본 실험과 같은 판정을 얻었다.
 
+재현 실험에서 `mixed_512`의 문서 평균 TTFT는 baseline 대비 standard에서 241.84 ms, stress에서 418.23 ms 늘었다. 출력 불일치 건수는 standard 11/51건, stress 15/54건으로 본 실험의 12/51건, 13/54건과 차이가 있었다.
+
+- 본 실험: [실행 CSV](results/mixed-confirm/runs.csv) · [요약 CSV](results/mixed-confirm/summary.csv) · [그래프](results/mixed-confirm/summary.png)
+- 재현 실험: [실행 CSV](results/mixed-repro/runs.csv) · [요약 CSV](results/mixed-repro/summary.csv) · [그래프](results/mixed-repro/summary.png)
+- GPU: RunPod RTX 4090 1장 · 표시 단가 $0.89/시간 · 청구 시간 50분 · GPU 청구액 $0.748 (12월 22일 UTC, RunPod Cloud GPU 내역)
