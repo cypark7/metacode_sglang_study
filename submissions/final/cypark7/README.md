@@ -74,8 +74,7 @@ Standard의 seed 44에서 요청 ID 3의 원본 출력을 비교했다. 두 출�
 
 ## 6. 최종 반복 실험 결과
 
-Standard·seed 44의 클라이언트 타임라인에서 baseline의 최장 공백은 채팅 ID 6의 0.168~0.701초 구간(532.79 ms)이었다. 문서 도착부터 첫 출력까지의 0.129~0.693초 구간과 대부분 겹쳤다. `mixed_512`의 최장 공백은 채팅 ID 9의 0.931~0.967초 구간(35.69 ms)이었고, 문서 도착부터 첫 출력까지의 0.173~0.973초 구간 안에 있었다.
-
+Standard·seed 44의 클라이언트 타임라인에서 baseline의 최장 공백은 채팅 ID 6에서 0.168초부터 0.701초까지 이어졌다(532.79 ms). 문서 요청은 0.129초에 도착했고 첫 출력은 0.693초에 수신돼, 두 구간은 대부분 겹쳤다. `mixed_512`의 최장 공백은 채팅 ID 9에서 0.931초부터 0.967초까지 이어졌다(35.69 ms). 이 공백은 문서 도착(0.173초)과 첫 출력 수신(0.973초) 사이에 있었다.
 
 
 | Profile | Baseline 문서 평균 TTFT | mixed\_512 문서 평균 TTFT | 차이 | 차이의 95% 구간 |
@@ -113,20 +112,17 @@ Seed 44에서 최장 출력 공백은 baseline 532.79 ms에서 `mixed_512` 35.69
 
 ## 9. 재현 방법과 분석 자료
 
+최종 제출 브랜치를 새로 clone한 뒤, 저장소 루트에서 아래 명령을 실행했다.
 
+    bash submissions/final/cypark7/run.sh results/final/mixed-repro
 
-후보 설정, 실행 스크립트, 원시 결과, 요약표와 그래프를 제출 폴더에 정리한다. 같은 profile·seed의 CSV 행과 서버 로그, 타임라인을 대조해 공백이 발생한 시점을 확인한다. 깨끗한 clone에서의 재현 기록은 실행 후 추가한다.
+유효 run 12개와 분석 CSV·그래프를 다시 생성했다. Standard와 stress 모두에서 baseline은 최장 공백 200 ms, `mixed_512`는 p99 ITL 20 ms 한도를 넘겨 본 실험과 같은 판정을 얻었다.
 
+재현 실험에서 `mixed_512`의 문서 평균 TTFT는 baseline보다 standard에서 241.84 ms, stress에서 418.23 ms 늘었다. 출력 불일치 건수는 standard 11/51건, stress 15/54건이었다. 본 실험에서는 각각 12/51건, 13/54건이었다.
 
+- 본 실험 · [실행 CSV](results/mixed-confirm/runs.csv) · [요약 CSV](results/mixed-confirm/summary.csv) · [그래프](results/mixed-confirm/summary.png)
+- 재현 실험 · [실행 CSV](results/mixed-repro/runs.csv) · [요약 CSV](results/mixed-repro/summary.csv) · [그래프](results/mixed-repro/summary.png)
 
 ## 10. GPU 사용 기록
 
-
-
-최종 제출 브랜치를 깨끗한 환경에 새로 clone한 뒤 `bash submissions/final/cypark7/run.sh results/final/mixed-repro`를 실행했다. 유효 run 12개와 분석 CSV·그래프를 다시 생성했다. Standard와 stress 모두에서 baseline은 최장 공백 200 ms, `mixed_512`는 p99 ITL 20 ms 한도를 넘겨 본 실험과 같은 판정을 얻었다.
-
-재현 실험에서 `mixed_512`의 문서 평균 TTFT는 baseline 대비 standard에서 241.84 ms, stress에서 418.23 ms 늘었다. 출력 불일치 건수는 standard 11/51건, stress 15/54건으로 본 실험의 12/51건, 13/54건과 차이가 있었다.
-
-- 본 실험: [실행 CSV](results/mixed-confirm/runs.csv) · [요약 CSV](results/mixed-confirm/summary.csv) · [그래프](results/mixed-confirm/summary.png)
-- 재현 실험: [실행 CSV](results/mixed-repro/runs.csv) · [요약 CSV](results/mixed-repro/summary.csv) · [그래프](results/mixed-repro/summary.png)
-- GPU: RunPod RTX 4090 1장 · 표시 단가 $0.89/시간 · 청구 시간 50분 · GPU 청구액 $0.748 (12월 22일 UTC, RunPod Cloud GPU 내역)
+RunPod RTX 4090 1장 · 표시 단가 $0.89/시간 · 청구 시간 50분 · GPU 청구액 $0.748 (12월 22일 UTC, RunPod Cloud GPU 내역)
